@@ -1,0 +1,27 @@
+{
+  "id": "easy-003",
+  "width": 6,
+  "height": 6,
+  "walls": [],
+  "robots": {
+    "R": {
+      "x": 0,
+      "y": 0
+    },
+    "B": {
+      "x": 2,
+      "y": 3
+    },
+    "G": {
+      "x": 5,
+      "y": 5
+    }
+  },
+  "target": {
+    "robot": "R",
+    "x": 3,
+    "y": 3
+  },
+  "optimalMoves": 9,
+  "difficulty": "easy"
+}

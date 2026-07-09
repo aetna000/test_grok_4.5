@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SlideMind Arena</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>SlideMind Arena</h1>
+      <p class="tagline">Model-agnostic sliding-robot reasoning benchmark</p>
+    </div>
+    <div class="header-actions">
+      <button id="btn-prompt" type="button" class="secondary">Copy prompt</button>
+      <button id="btn-solve" type="button" class="secondary">Show optimal</button>
+      <button id="btn-reset" type="button" class="secondary">Reset board</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <h2>Puzzles</h2>
+      <label class="field">
+        Filter
+        <select id="filter-difficulty">
+          <option value="">All</option>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+          <option value="expert">Expert</option>
+        </select>
+      </label>
+      <ul id="puzzle-list" class="puzzle-list"></ul>
+    </aside>
+
+    <section class="board-panel">
+      <div class="board-meta">
+        <span id="meta-id">—</span>
+        <span id="meta-target">—</span>
+        <span id="meta-moves">Moves: 0</span>
+      </div>
+      <div id="board" class="board" aria-label="Puzzle board"></div>
+      <p class="hint">Select a robot, then click a direction — or enter a JSON move list below.</p>
+      <div class="controls">
+        <div class="robot-picker" id="robot-picker"></div>
+        <div class="dirs">
+          <button type="button" data-dir="N" class="dir">N</button>
+          <div class="dirs-mid">
+            <button type="button" data-dir="W" class="dir">W</button>
+            <button type="button" data-dir="E" class="dir">E</button>
+          </div>
+          <button type="button" data-dir="S" class="dir">S</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel submit-panel">
+      <h2>Submission</h2>
+      <p class="muted">Paste model output (JSON array of moves) or build moves interactively.</p>
+      <textarea id="answer" rows="12" spellcheck="false" placeholder='[{"robot":"R","dir":"E"}]'></textarea>
+      <div class="row">
+        <button id="btn-validate" type="button">Validate &amp; score</button>
+        <button id="btn-apply" type="button" class="secondary">Replay on board</button>
+      </div>
+      <pre id="result" class="result"></pre>
+      <h3>Move history</h3>
+      <ol id="history" class="history"></ol>
+    </aside>
+  </main>
+
+  <footer>
+    <span>Deterministic validator · BFS optimal solver · No model APIs required</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
